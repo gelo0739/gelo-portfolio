@@ -262,7 +262,7 @@ function buildForm(){
     text(c.contact, 'heading', 'Heading'),
     text(c.contact, 'text', 'Text', {multi:true}),
     text(c.contact, 'email', 'Email for the contact form', {type:'email', help:'Messages are sent here. It is not shown on the page.'}),
-    text(c.contact, 'formEndpoint', 'Form endpoint (Google Sheets)', {type:'url', placeholder:'https://script.google.com/macros/s/…/exec', help:'The Web app URL from the Apps Script in code.js. Messages are saved to the "Website Inquiries" sheet. Leave empty to open the visitor’s email app instead.'}),
+    text(c.contact, 'formEndpoint', 'Form endpoint (Google Sheets)', {type:'url', placeholder:'https://script.google.com/macros/s/…/exec', help:'The Web app URL (ends in /exec) from your Apps Script deployment. Messages are saved to the "Website Inquiries" sheet. Leave empty to open the visitor’s email app instead.'}),
     el('strong', {}, 'Social icons'),
     repeat(c.contact.links, 'link', it => it.label || 'New link', it => [el('div', {class:'row2'}, text(it, 'label', 'Name', {help:'e.g. GitHub, Facebook, LinkedIn'}), text(it, 'url', 'URL', {type:'url'})), text(it, 'icon', 'Icon', {placeholder:'assets/icons/github.svg', help:'Leave empty to use the logo that matches the name.'})], {label:'', url:'', icon:''})
   ));
