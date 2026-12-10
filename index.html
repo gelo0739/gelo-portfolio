@@ -207,6 +207,7 @@ input:focus,textarea:focus{border-color:var(--cyan-glow);outline:none}
 textarea{min-height:140px;resize:vertical}
 .contact .btn{background:var(--pink);border-color:var(--pink);color:var(--white);justify-self:start;cursor:pointer;font:inherit;font-weight:600}
 .contact .btn:hover{background:var(--white);color:var(--ink);border-color:var(--white)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .form-note{font-size:.9rem;opacity:.75}
 @media (max-width:820px){.contact .wrap{grid-template-columns:1fr}}
 footer{background:var(--ink);color:rgba(255,255,255,.6);font-size:.9rem;padding:0 0 36px}
@@ -254,7 +255,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <li><a href="#projects">Projects</a></li>
       <li><a href="#toolkit">Resources</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><a class="btn btn-ghost" id="nav-resume" href="Resume_Concepcion.pdf" target="_blank" rel="noopener">Resume</a></li>
+      <li><a class="btn btn-ghost" id="nav-resume" href="assets/Resume_Concepcion_OJT.pdf" target="_blank" rel="noopener">Resume</a></li>
     </ul>
   </div>
 </nav>
@@ -329,6 +330,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
         <label>Your name<input name="name" autocomplete="name" required></label>
         <label>Your email<input name="email" type="email" autocomplete="email" required></label>
         <label>Message<textarea name="message" required></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <button class="btn" type="submit">Send message</button>
         <p class="form-note" id="form-note" aria-live="polite">This opens your email app with the message filled in.</p>
       </form>
@@ -506,6 +508,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     wireIcons(document);
     $('foot-name').textContent = '© ' + new Date().getFullYear() + ' ' + (p.name || '');
     window.__email = ct.email;
+    window.__formEndpoint = ct.formEndpoint || '';
+    $('form-note').textContent = ct.formEndpoint ? '' : 'This opens your email app with the message filled in.';
   }
 
   function startMotion(){
@@ -526,14 +530,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   }
 
   function wireForm(){
-    $('contact-form').addEventListener('submit', e => {
+    const f = $('contact-form'), note = $('form-note'), btn = f.querySelector('button[type=submit]');
+    f.addEventListener('submit', async e => {
       e.preventDefault();
-      const f = e.target, note = $('form-note');
-      const name = f.name.value.trim(), email = f.email.value.trim(), msg = f.message.value.trim();
+      if (f.dataset.busy) return;
+      const name = f.elements.name.value.trim(), email = f.elements.email.value.trim(), msg = f.elements.message.value.trim();
       if (!name || !msg || !/^\S+@\S+\.\S+$/.test(email)) { note.textContent = 'Add your name, a valid email and a message, then send again.'; return; }
-      const body = encodeURIComponent(msg + '\n\n' + name + '\n' + email);
-      location.href = `mailto:${window.__email}?subject=${encodeURIComponent('Portfolio message from ' + name)}&body=${body}`;
-      note.textContent = 'Your email app should open with the message ready to send.';
+      const endpoint = window.__formEndpoint;
+      if (!endpoint) {
+        const body = encodeURIComponent(msg + '\n\n' + name + '\n' + email);
+        location.href = `mailto:${window.__email}?subject=${encodeURIComponent('Portfolio message from ' + name)}&body=${body}`;
+        note.textContent = 'Your email app should open with the message ready to send.';
+        return;
+      }
+      f.dataset.busy = '1'; btn.disabled = true; note.textContent = 'Sending…';
+      try {
+        const r = await fetch(endpoint, {method: 'POST', body: new URLSearchParams({name, email, message: msg, website: f.elements.website.value, page: location.href})});
+        const d = await r.json();
+        if (d.status !== 'success') throw new Error(d.message || 'Send failed');
+        f.reset();
+        note.textContent = 'Thanks, ' + name + '! Your message was sent. I’ll reply within a day.';
+      } catch (err) {
+        note.textContent = 'Sorry, your message couldn’t be sent. ';
+        if (window.__email) {
+          const a = document.createElement('a');
+          a.href = `mailto:${window.__email}?subject=${encodeURIComponent('Portfolio message from ' + name)}&body=${encodeURIComponent(msg)}`;
+          a.textContent = 'Email me instead';
+          note.append(a, '.');
+        } else note.append('Please try again later.');
+      } finally { delete f.dataset.busy; btn.disabled = false; }
     });
     const nav = document.querySelector('.nav');
     addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), {passive:true});

@@ -10,7 +10,7 @@
       "Initiate"
     ],
     "intro": "",
-    "resume": "Resume_Concepcion.pdf"
+    "resume": "assets/Resume_Concepcion_OJT.pdf"
   },
   "profile": {
     "name": "Angelo Ian Concepcion",
@@ -461,6 +461,7 @@
     "heading": "Let's build something together.",
     "text": "I'm looking for a 486-hour OJT starting January 2027 in software development, databases or IT support. Send me a message and I'll reply within a day.",
     "email": "concepcionangeloian@gmail.com",
+    "formEndpoint": "",
     "links": [
       {
         "label": "GitHub",
