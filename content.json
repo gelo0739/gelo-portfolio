@@ -424,6 +424,10 @@
           "icon": "assets/icons/firebase.svg"
         },
         {
+          "name": "Google Apps Script",
+          "icon": "assets/icons/appsscript.svg"
+        },
+        {
           "name": "Unity",
           "icon": "assets/icons/unity.svg"
         },
