@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Portfolio editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1D1E3A;--soft:#5A5C7E;--paper:#F4F5FF;--line:#DCDDF0;--pink:#FF1F8E;--cyan:#00A6E0;--ok:#1E8E3E;--err:#C62828;--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);font-size:16px;line-height:1.5}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+header.top{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff}
+header.top .in{max-width:1040px;margin:auto;padding:14px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header.top h1{font-family:var(--display);font-size:1.25rem;margin-right:auto}
+.status{font-size:.9rem;opacity:.85}
+button,.btn{font:inherit;font-weight:600;border-radius:999px;padding:.55em 1.1em;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;text-decoration:none}
+.primary{background:var(--pink);border-color:var(--pink);color:#fff}
+.primary:disabled{opacity:.5;cursor:wait}
+main{max-width:1040px;margin:auto;padding:28px 20px 120px;display:grid;gap:22px}
+details.sec{background:#fff;border-radius:20px;border:1px solid var(--line)}
+details.sec>summary{cursor:pointer;list-style:none;padding:20px 24px;font-family:var(--display);font-size:1.3rem;font-weight:800;display:flex;justify-content:space-between}
+details.sec>summary::after{content:"+";font-weight:400}
+details.sec[open]>summary::after{content:"–"}
+details.sec>summary::-webkit-details-marker{display:none}
+.body{padding:0 24px 24px;display:grid;gap:16px}
+.hint{color:var(--soft);font-size:.92rem}
+label.f{display:grid;gap:6px;font-weight:600;font-size:.95rem}
+label.f small{font-weight:400;color:var(--soft)}
+input[type=text],input[type=url],input[type=email],input[type=password],textarea{font:inherit;font-weight:400;padding:.6em .8em;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--cyan);outline:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.row2{grid-template-columns:1fr}}
+.item{border:1.5px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:14px;background:var(--paper)}
+.item-bar{display:flex;gap:8px;align-items:center}
+.item-bar strong{margin-right:auto;font-family:var(--display)}
+.item-bar button{font-size:.85rem;padding:.3em .8em;border-width:1.5px}
+.add{justify-self:start;border-style:dashed}
+.img-field{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.img-field img{width:84px;height:84px;object-fit:cover;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.img-field .ph{width:84px;height:84px;border-radius:12px;border:1.5px dashed var(--line);display:grid;place-items:center;color:var(--soft);font-size:.8rem;text-align:center}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.8em 1.3em;border-radius:14px;max-width:min(560px,92vw);z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.err{background:var(--err)}
+.toast.ok{background:var(--ok)}
+.gh-ok{color:var(--ok);font-weight:600}
+ol.steps{padding-left:1.2em;color:var(--soft);font-size:.92rem;display:grid;gap:4px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <h1>Portfolio editor</h1>
+  <span class="status" id="status">Loading…</span>
+  <button id="btn-preview" type="button">Preview</button>
+  <button id="btn-download" type="button">Download content.json</button>
+  <button id="btn-publish" class="primary" type="button">Publish to site</button>
+</div></header>
+
+<main id="main">
+  <details class="sec" id="gh-sec">
+    <summary>GitHub connection</summary>
+    <div class="body">
+      <p class="hint">Publishing saves your changes straight to your GitHub Pages repository. The site updates about a minute later.</p>
+      <ol class="steps">
+        <li>On GitHub, open Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.</li>
+        <li>Under Repository access, pick only your portfolio repository.</li>
+        <li>Under Permissions → Repository permissions, set Contents to Read and write. Generate it and paste it below.</li>
+      </ol>
+      <div class="row2">
+        <label class="f">GitHub username<input type="text" id="gh-owner" autocomplete="off"></label>
+        <label class="f">Repository<input type="text" id="gh-repo" autocomplete="off"></label>
+      </div>
+      <div class="row2">
+        <label class="f">Branch<input type="text" id="gh-branch" autocomplete="off"></label>
+        <label class="f">Access token <small>Never share this. It stays in this browser only.</small><input type="password" id="gh-token" autocomplete="off"></label>
+      </div>
+      <label class="f" style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="gh-remember"> Remember the token on this device</label>
+      <div><button type="button" id="gh-test">Test connection</button> <span id="gh-result" class="hint"></span></div>
+    </div>
+  </details>
+  <div id="form"></div>
+</main>
+
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const DRAFT = 'portfolioDraft', GH = 'portfolioGitHub';
+let content = null;      // the data being edited
+let pending = {};        // path -> data URL for files not yet uploaded
+let saved = '';          // JSON of last published/loaded state, to detect unsaved edits
+
+// ---------- helpers ----------
+const get = (obj, path) => path.split('.').reduce((o,k) => o == null ? o : o[k], obj);
+const set = (obj, path, v) => { const ks = path.split('.'); const last = ks.pop(); const t = ks.reduce((o,k) => (o[k] ??= {}), obj); t[last] = v; };
+const slug = s => String(s||'file').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40) || 'file';
+function toast(msg, kind){ const t = document.createElement('div'); t.className = 'toast ' + (kind||''); t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), kind === 'err' ? 7000 : 3500); }
+function el(tag, attrs, ...kids){ const e = document.createElement(tag); for (const [k,v] of Object.entries(attrs||{})) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v !== undefined && v !== null) e.setAttribute(k, v); } kids.flat().forEach(k => k != null && e.append(k)); return e; }
+function changed(){ persistDraft(); updateStatus(); }
+function updateStatus(){ const dirty = JSON.stringify(content) !== saved || Object.keys(pending).length; $('status').textContent = dirty ? 'Unpublished changes' : 'Up to date'; }
+function persistDraft(){
+  try { localStorage.setItem(DRAFT, JSON.stringify({content, pending, at: Date.now()})); }
+  catch(e){ toast('This browser ran out of space for the draft. Publish now so your images are saved.', 'err'); }
+}
+
+// Shrink photos before upload so the site stays fast: longest side 1600px, WebP.
+function resizeImage(file, max = 1600, q = .85){
+  return new Promise((res, rej) => {
+    const img = new Image(); const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width*s); c.height = Math.round(img.height*s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL('image/webp', q));
+    };
+    img.onerror = () => rej(new Error('That file is not an image this browser can read.'));
+    img.src = url;
+  });
+}
+const fileToDataURL = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
+
+// ---------- field widgets ----------
+function text(obj, key, label, opts={}){
+  const input = el(opts.multi ? 'textarea' : 'input', {type: opts.type || 'text', placeholder: opts.placeholder || ''});
+  input.value = obj[key] ?? '';
+  input.addEventListener('input', () => { obj[key] = input.value; changed(); opts.onInput && opts.onInput(input.value); });
+  return el('label', {class:'f'}, label, opts.help ? el('small', {}, opts.help) : null, input);
+}
+function lines(obj, key, label, help){
+  const ta = el('textarea', {}); ta.value = (obj[key]||[]).join('\n');
+  ta.addEventListener('input', () => { obj[key] = ta.value.split('\n').map(s => s.trim()).filter(Boolean); changed(); });
+  return el('label', {class:'f'}, label, el('small', {}, help || 'One per line.'), ta);
+}
+function commaList(obj, key, label){
+  const input = el('input', {type:'text'}); input.value = (obj[key]||[]).join(', ');
+  input.addEventListener('input', () => { obj[key] = input.value.split(',').map(s => s.trim()).filter(Boolean); changed(); });
+  return el('label', {class:'f'}, label, el('small', {}, 'Separate with commas.'), input);
+}
+function image(obj, key, label, nameHint){
+  const wrap = el('div', {class:'img-field'});
+  const draw = () => {
+    wrap.innerHTML = '';
+    const path = obj[key];
+    wrap.append(path && !path.startsWith('devicon:') ? el('img', {src: pending[path] || path, alt:''}) : el('div', {class:'ph'}, path ? 'Logo from Devicon' : 'No image'));
+    const inp = el('input', {type:'file', accept:'image/*'});
+    inp.addEventListener('change', async () => {
+      const f = inp.files[0]; if (!f) return;
+      try {
+        const data = await resizeImage(f);
+        const path = `images/${slug(typeof nameHint === 'function' ? nameHint() : nameHint)}-${Date.now().toString(36)}.webp`;
+        pending[path] = data; obj[key] = path; changed(); draw();
+      } catch(e){ toast(e.message, 'err'); }
+    });
+    wrap.append(el('div', {style:'display:grid;gap:6px'}, inp, path ? el('button', {type:'button', onclick:() => { delete pending[obj[key]]; obj[key] = ''; changed(); draw(); }}, 'Remove image') : null));
+  };
+  draw();
+  return el('div', {class:'f', style:'display:grid;gap:6px'}, el('strong', {style:'font-size:.95rem'}, label), wrap);
+}
+function pdf(obj, key, label){
+  const status = el('span', {class:'hint'}, obj[key] ? 'Current file: ' + obj[key] : 'No file yet');
+  const inp = el('input', {type:'file', accept:'application/pdf'});
+  inp.addEventListener('change', async () => {
+    const f = inp.files[0]; if (!f) return;
+    if (f.size > 4e6) return toast('That PDF is over 4 MB. Export a smaller one and try again.', 'err');
+    const path = obj[key] || 'Resume_Concepcion.pdf';
+    pending[path] = await fileToDataURL(f); obj[key] = path; changed();
+    status.textContent = 'New file ready: ' + f.name + ' (saved as ' + path + ' when you publish)';
+  });
+  return el('div', {class:'f', style:'display:grid;gap:6px'}, el('strong', {style:'font-size:.95rem'}, label), inp, status);
+}
+// A list of items (projects, facts, links…) with add, move and delete.
+function repeat(arr, label, itemLabel, makeFields, blank){
+  const box = el('div', {style:'display:grid;gap:12px'});
+  const draw = () => {
+    box.innerHTML = '';
+    arr.forEach((it, i) => {
+      const name = itemLabel(it, i);
+      const bar = el('div', {class:'item-bar'}, el('strong', {}, name),
+        el('button', {type:'button', 'aria-label':'Move up', disabled: i === 0 ? '' : null, onclick:() => { [arr[i-1], arr[i]] = [arr[i], arr[i-1]]; changed(); draw(); }}, '↑'),
+        el('button', {type:'button', 'aria-label':'Move down', disabled: i === arr.length-1 ? '' : null, onclick:() => { [arr[i+1], arr[i]] = [arr[i], arr[i+1]]; changed(); draw(); }}, '↓'),
+        el('button', {type:'button', onclick:() => { if (confirm('Delete "' + name + '"?')) { arr.splice(i,1); changed(); draw(); } }}, 'Delete'));
+      box.append(el('div', {class:'item'}, bar, ...makeFields(it, draw)));
+    });
+    box.append(el('button', {type:'button', class:'add', onclick:() => { arr.push(structuredClone(blank)); changed(); draw(); }}, '+ Add ' + label));
+  };
+  draw();
+  return box;
+}
+function section(title, open, ...kids){ return el('details', {class:'sec', open: open ? '' : null}, el('summary', {}, title), el('div', {class:'body'}, ...kids)); }
+
+// ---------- form ----------
+function buildForm(){
+  const c = content;
+  c.hero ??= {}; c.profile ??= {}; c.featured ??= {}; c.projects ??= []; c.toolkit ??= []; c.contact ??= {}; c.site ??= {};
+  c.profile.facts ??= []; c.featured.stats ??= []; c.featured.images ??= []; c.featured.links ??= []; c.featured.videos ??= []; c.contact.links ??= [];
+  c.projects.forEach(p => { if (!p.images) { p.images = p.image ? [{src:p.image, alt:''}] : []; delete p.image; } });
+  c.toolkit.forEach(t => { t.items = (t.items||[]).map(i => typeof i === 'string' ? {name:i, icon:''} : i); });
+  const f = $('form'); f.innerHTML = '';
+
+  const w = c.hero.words ??= ['', '', ''];
+  f.append(section('Hero', true,
+    el('p', {class:'hint'}, 'The three words at the top. They pop up one by one, then swipe off to the right together and repeat.'),
+    el('div', {class:'row2'}, text(w, 0, 'Word 1'), text(w, 1, 'Word 2')),
+    text(w, 2, 'Word 3'),
+    pdf(c.hero, 'resume', 'Resume PDF')
+  ));
+
+  f.append(section('About me', false,
+    el('div', {class:'row2'}, text(c.profile, 'name', 'Name'), text(c.profile, 'role', 'Role line')),
+    image(c.profile, 'photo', 'Profile photo', 'profile'),
+    lines(c.profile, 'about', 'About paragraphs', 'One paragraph per line.'),
+    el('strong', {}, 'Quick facts'),
+    repeat(c.profile.facts, 'fact', it => it.label || 'New fact', it => [el('div', {class:'row2'}, text(it, 'label', 'Label'), text(it, 'value', 'Value'))], {label:'', value:''})
+  ));
+
+  const ft = c.featured;
+  f.append(section('Featured project (' + (ft.name || 'capstone') + ')', false,
+    el('div', {class:'row2'}, text(ft, 'name', 'Project name'), text(ft, 'tag', 'Tag', {help:'Shown in the pill, e.g. Capstone project, team of 4'})),
+    text(ft, 'subtitle', 'One-line description'),
+    text(ft, 'summary', 'What it is', {multi:true}),
+    text(ft, 'problem', 'The problem', {multi:true}),
+    text(ft, 'solution', 'What we built', {multi:true}),
+    commaList(ft, 'stack', 'Built with'),
+    el('strong', {}, 'GitHub links'),
+    repeat(ft.links, 'GitHub link', it => it.label || 'New link', it => [el('div', {class:'row2'}, text(it, 'label', 'Button text', {help:'e.g. NEX Operator'}), text(it, 'url', 'GitHub URL', {type:'url'}))], {label:'', url:''}),
+    el('strong', {}, 'Demo videos'),
+    el('p', {class:'hint'}, 'Paste a YouTube link, or upload an .mp4 into a videos folder in your GitHub repository and type its path, e.g. videos/nex-demo.mp4. Leave the link empty to show a "coming soon" placeholder.'),
+    repeat(ft.videos, 'video', it => it.title || 'New video', it => [el('div', {class:'row2'}, text(it, 'title', 'Title'), text(it, 'url', 'YouTube link or video path'))], {title:'', url:''}),
+    el('strong', {}, 'Numbers'),
+    repeat(ft.stats, 'number', it => it.value || 'New number', it => [el('div', {class:'row2'}, text(it, 'value', 'Number'), text(it, 'label', 'What it means'))], {value:'', label:''}),
+    el('strong', {}, 'Screenshots'),
+    el('p', {class:'hint'}, 'Phone screenshots look best. Add 3 to 6.'),
+    el('label', {class:'f', style:'display:flex;gap:8px;align-items:center;font-weight:500'},
+      (() => { const cb = el('input', {type:'checkbox'}); cb.checked = ft.imageShape === 'wide'; cb.addEventListener('change', () => { ft.imageShape = cb.checked ? 'wide' : 'phone'; changed(); }); return cb; })(),
+      'These are wide screenshots (desktop or dashboard), not phone screens'),
+    repeat(ft.images, 'screenshot', (it, i) => it.alt || 'Screenshot ' + (i+1), it => [image(it, 'src', 'Image', () => (ft.name || 'featured') + '-screen'), text(it, 'alt', 'Describe the screenshot', {help:'For screen readers, e.g. Commuter live map with ETA'})], {src:'', alt:''})
+  ));
+
+  f.append(section('More projects', false,
+    repeat(c.projects, 'project', it => it.name || 'New project', it => [
+      el('div', {class:'row2'}, text(it, 'name', 'Project name'), text(it, 'type', 'Type', {help:'e.g. Unity 2D game'})),
+      text(it, 'description', 'Description', {multi:true}),
+      commaList(it, 'stack', 'Built with'),
+      text(it, 'link', 'GitHub link (optional)', {type:'url', help:'Shows a GitHub icon on the card.'}),
+      el('strong', {}, 'Screenshots'),
+      el('p', {class:'hint'}, 'The first one is the card picture. Visitors click the image icon to see them all.'),
+      repeat(it.images ??= [], 'screenshot', (im, i) => im.alt || 'Screenshot ' + (i+1), im => [image(im, 'src', 'Image', () => it.name || 'project'), text(im, 'alt', 'Describe the screenshot', {help:'Shown as the caption, e.g. Cashier window with the Next button'})], {src:'', alt:''})
+    ], {name:'', type:'', description:'', stack:[], images:[], link:''})
+  ));
+
+  f.append(section('Toolkit', false,
+    el('p', {class:'hint'}, 'Icons live in assets/icons (e.g. assets/icons/csharp.svg). For a new tool, upload its logo below, or type devicon: plus its name from devicon.dev (e.g. devicon:docker). Without an icon, its initials are shown.'),
+    repeat(c.toolkit, 'group', it => it.group || 'New group', it => [text(it, 'group', 'Group name'),
+      repeat(it.items ??= [], 'tool', t => t.name || 'New tool', t => [el('div', {class:'row2'}, text(t, 'name', 'Name'), text(t, 'icon', 'Icon', {placeholder:'assets/icons/csharp.svg'})), image(t, 'icon', 'Or upload an icon', () => t.name || 'icon')], {name:'', icon:''})
+    ], {group:'', items:[]})
+  ));
+
+  f.append(section('Contact', false,
+    text(c.contact, 'heading', 'Heading'),
+    text(c.contact, 'text', 'Text', {multi:true}),
+    text(c.contact, 'email', 'Email for the contact form', {type:'email', help:'Messages are sent here. It is not shown on the page.'}),
+    el('strong', {}, 'Social icons'),
+    repeat(c.contact.links, 'link', it => it.label || 'New link', it => [el('div', {class:'row2'}, text(it, 'label', 'Name', {help:'e.g. GitHub, Facebook, LinkedIn'}), text(it, 'url', 'URL', {type:'url'})), text(it, 'icon', 'Icon', {placeholder:'assets/icons/github.svg', help:'Leave empty to use the logo that matches the name.'})], {label:'', url:'', icon:''})
+  ));
+
+  f.append(section('Search and browser tab', false,
+    text(c.site, 'title', 'Page title'),
+    text(c.site, 'description', 'Search description', {multi:true})
+  ));
+}
+
+// ---------- GitHub ----------
+function ghCfg(){
+  return { owner: $('gh-owner').value.trim(), repo: $('gh-repo').value.trim(), branch: $('gh-branch').value.trim() || 'main', token: $('gh-token').value.trim() };
+}
+function saveGh(){
+  const c = ghCfg(); const keep = $('gh-remember').checked;
+  localStorage.setItem(GH, JSON.stringify({owner:c.owner, repo:c.repo, branch:c.branch, remember:keep, token: keep ? c.token : ''}));
+  if (!keep) sessionStorage.setItem(GH + 'Token', c.token);
+}
+function loadGh(){
+  let s = {}; try { s = JSON.parse(localStorage.getItem(GH) || '{}'); } catch(e){}
+  // On GitHub Pages the address says which repo this is: user.github.io/RepoName/ is a project site, user.github.io/ is the user site.
+  const onPages = location.hostname.endsWith('.github.io');
+  const firstDir = location.pathname.split('/').filter(Boolean)[0];
+  const projectRepo = onPages && firstDir && !firstDir.includes('.') ? firstDir : '';
+  $('gh-owner').value = s.owner || (onPages ? location.hostname.split('.')[0] : 'gelo0739');
+  $('gh-repo').value = s.repo || projectRepo || (onPages ? location.hostname : 'GeloPortfolioWebsite');
+  $('gh-branch').value = s.branch || 'main';
+  $('gh-remember').checked = !!s.remember;
+  $('gh-token').value = s.token || sessionStorage.getItem(GH + 'Token') || '';
+  ['gh-owner','gh-repo','gh-branch','gh-token','gh-remember'].forEach(id => $(id).addEventListener('change', saveGh));
+}
+async function gh(path, opts={}){
+  const c = ghCfg();
+  const r = await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}${path}`, {
+    ...opts, headers: {'Authorization': 'Bearer ' + c.token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opts.headers||{})}
+  });
+  return r;
+}
+function ghError(r){
+  if (r.status === 401) return 'GitHub rejected the token. Paste a new token in GitHub connection.';
+  if (r.status === 403) return 'The token can\'t write to this repository. Give it Contents: Read and write.';
+  if (r.status === 404) return 'Repository or branch not found. Check the username, repository and branch.';
+  if (r.status === 409) return 'GitHub had a conflict saving a file. Publish again.';
+  return 'GitHub returned error ' + r.status + '. Publish again in a minute.';
+}
+async function putFile(path, base64, message){
+  const c = ghCfg();
+  const enc = path.split('/').map(encodeURIComponent).join('/');
+  let sha;
+  const head = await gh(`/contents/${enc}?ref=${encodeURIComponent(c.branch)}`);
+  if (head.ok) sha = (await head.json()).sha; else if (head.status !== 404) throw new Error(ghError(head));
+  const r = await gh(`/contents/${enc}`, {method:'PUT', body: JSON.stringify({message, content: base64, branch: c.branch, sha})});
+  if (!r.ok) throw new Error(ghError(r));
+}
+const utf8b64 = s => { const bytes = new TextEncoder().encode(s); let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(bin); };
+
+async function publish(){
+  const c = ghCfg();
+  if (!c.owner || !c.repo || !c.token) { $('gh-sec').open = true; $('gh-token').focus(); return toast('Fill in GitHub connection first, including the access token.', 'err'); }
+  const btn = $('btn-publish'); btn.disabled = true;
+  try {
+    // Only upload files that the published content still uses.
+    const json = JSON.stringify(content, null, 2);
+    const used = Object.keys(pending).filter(p => json.includes('"' + p + '"'));
+    let n = 0;
+    for (const p of used) {
+      $('status').textContent = `Uploading ${++n} of ${used.length + 1}…`;
+      await putFile(p, pending[p].split(',')[1], 'Update ' + p + ' from portfolio editor');
+    }
+    $('status').textContent = `Uploading ${used.length + 1} of ${used.length + 1}…`;
+    await putFile('content.json', utf8b64(json + '\n'), 'Update portfolio content from editor');
+    pending = {}; saved = JSON.stringify(content); localStorage.removeItem(DRAFT);
+    updateStatus();
+    toast('Published. Your site updates in about a minute.', 'ok');
+  } catch(e) {
+    updateStatus(); toast(e.message, 'err');
+  } finally { btn.disabled = false; }
+}
+
+// ---------- boot ----------
+async function boot(){
+  loadGh();
+  let fresh;
+  try { const r = await fetch('content.json', {cache:'no-cache'}); fresh = await r.json(); }
+  catch(e){ fresh = null; }
+  let draft = null; try { draft = JSON.parse(localStorage.getItem(DRAFT) || 'null'); } catch(e){}
+  if (draft && fresh && JSON.stringify(draft.content) !== JSON.stringify(fresh) &&
+      confirm('You have unpublished changes from ' + new Date(draft.at).toLocaleString() + '. Keep editing them?\n\nChoose Cancel to start from the live site instead.')) {
+    content = draft.content; pending = draft.pending || {};
+  } else if (fresh) {
+    content = fresh; localStorage.removeItem(DRAFT);
+  } else if (draft) {
+    content = draft.content; pending = draft.pending || {};
+  } else {
+    $('form').innerHTML = '<p>content.json could not be loaded. Open this editor from your published site, next to content.json.</p>';
+    $('status').textContent = 'Not loaded'; return;
+  }
+  saved = JSON.stringify(fresh || {});
+  buildForm(); updateStatus();
+  if (!ghCfg().token) $('gh-sec').open = true;
+}
+
+$('btn-preview').addEventListener('click', () => { persistDraft(); window.open('index.html?preview=1', '_blank'); });
+$('btn-download').addEventListener('click', () => {
+  const a = el('a', {href: URL.createObjectURL(new Blob([JSON.stringify(content, null, 2) + '\n'], {type:'application/json'})), download:'content.json'});
+  a.click(); URL.revokeObjectURL(a.href);
+  if (Object.keys(pending).length) toast('Note: new images are only uploaded by Publish, not by this download.');
+});
+$('btn-publish').addEventListener('click', publish);
+$('gh-test').addEventListener('click', async () => {
+  saveGh(); const out = $('gh-result'); out.className = 'hint'; out.textContent = 'Checking…';
+  try {
+    const r = await gh(''); if (!r.ok) throw new Error(ghError(r));
+    const d = await r.json();
+    if (!d.permissions?.push) throw new Error('Connected, but this token can\'t write. Set Contents to Read and write.');
+    out.className = 'gh-ok'; out.textContent = 'Connected to ' + d.full_name + '. You can publish.';
+  } catch(e){ out.className = 'hint'; out.style.color = 'var(--err)'; out.textContent = e.message; }
+});
+addEventListener('beforeunload', e => { if (Object.keys(pending).length) { e.preventDefault(); e.returnValue = ''; } });
+boot();
+})();
+</script>
+</body>
+</html>

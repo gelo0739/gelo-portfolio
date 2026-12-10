@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angelo Ian Concepcion | BSIT Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a BS Information Technology student. Opens with a full-screen black hero where three white all-caps words pop up one by one, left-aligned, then swipe off to the right together, followed by light content sections, then an about section with photo, a featured capstone project with an app screen recording, a grid of other projects, a toolkit list and a contact form. Also called a developer portfolio or personal site.">
+
+<meta name="description" content="Portfolio of Angelo Ian Concepcion, BS Information Technology student at STI College Tagaytay.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1D1E3A;          /* deep indigo text */
+  --ink-soft:#4A4C6E;
+  --paper:#F4F5FF;        /* cool off-white */
+  --white:#FFFFFF;
+  --line:#DCDDF0;
+  --pink:#FF1F8E;  --pink-glow:#FF5CB4;
+  --cyan:#00A6E0;  --cyan-glow:#2EE6FF;
+  --lime:#2FC400;  --lime-glow:#A6FF2E;
+  --blue:#4A9EFF;
+  --sky:#E6F3FF; --mint:#EEFBE3; --peach:#FFF1E8; --lilac:#F3EDFF;
+  --display:"Bricolage Grotesque", system-ui, sans-serif;
+  --body:"Figtree", system-ui, sans-serif;
+  --wrap:1180px;
+  --r-lg:28px; --r-md:18px; --r-sm:999px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:800}
+h3{font-size:1.35rem;font-weight:700;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;gap:.5em;padding:.8em 1.4em;border-radius:var(--r-sm);font-weight:600;text-decoration:none;border:2px solid var(--ink);transition:background .2s,color .2s}
+.btn-solid{background:var(--ink);color:var(--white)}
+.btn-solid:hover{background:var(--pink);border-color:var(--pink)}
+.btn-ghost:hover{background:var(--ink);color:var(--white)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;color:#fff;background:rgba(0,0,0,.65);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-bottom-color:rgba(255,255,255,.12)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.1rem;text-decoration:none;letter-spacing:-.01em}
+.nav ul{display:flex;gap:26px;list-style:none;align-items:center}
+.nav ul a{text-decoration:none;font-weight:500;color:rgba(255,255,255,.78)}
+.nav ul a:hover{color:#fff}
+.nav .btn{border-color:#fff}
+.nav .btn:hover{background:#fff;color:#000}
+.nav .btn{padding:.5em 1.1em;font-size:.95rem}
+@media (max-width:760px){.nav ul li:not(:last-child){display:none}}
+
+/* hero: full-screen black stage, pinned while the rest of the page slides up over it */
+.hero{position:sticky;top:0;z-index:0;height:100svh;min-height:480px;margin-top:-68px;overflow:hidden;background:#000;color:#fff;display:flex;align-items:center}
+main>section,footer{position:relative;z-index:1}
+.tagline{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding-top:40px;
+  font-family:"Archivo Black",var(--display);font-weight:400;text-transform:uppercase;
+  font-size:clamp(2.6rem,min(11.5vw,17svh),10rem);line-height:.9;letter-spacing:-.03em}
+.word{display:block;transform-origin:30% 60%}
+/* One 6.5s cycle: the words pop up in place one at a time, hold, then all swipe right together.
+   Each word has its own keyframes so the exit lines up exactly. Only transform and opacity change. */
+.anim .word{will-change:transform,opacity;animation:6.5s linear infinite both}
+.anim .w1{animation-name:pop1}
+.anim .w2{animation-name:pop2}
+.anim .w3{animation-name:pop3}
+.paused .word{animation-play-state:paused}
+@keyframes pop1{
+  0%{opacity:0;transform:scale(.55);animation-timing-function:cubic-bezier(.2,.8,.3,1.25)}
+  6%{opacity:1;transform:scale(1)}
+  60%{opacity:1;transform:translate3d(0,0,0);animation-timing-function:cubic-bezier(.6,0,.85,.3)}
+  74%{opacity:1;transform:translate3d(110vw,0,0)}
+  75%,100%{opacity:0;transform:translate3d(110vw,0,0)}
+}
+@keyframes pop2{
+  0%,7%{opacity:0;transform:scale(.55);animation-timing-function:cubic-bezier(.2,.8,.3,1.25)}
+  13%{opacity:1;transform:scale(1)}
+  60%{opacity:1;transform:translate3d(0,0,0);animation-timing-function:cubic-bezier(.6,0,.85,.3)}
+  74%{opacity:1;transform:translate3d(110vw,0,0)}
+  75%,100%{opacity:0;transform:translate3d(110vw,0,0)}
+}
+@keyframes pop3{
+  0%,14%{opacity:0;transform:scale(.55);animation-timing-function:cubic-bezier(.2,.8,.3,1.25)}
+  20%{opacity:1;transform:scale(1)}
+  60%{opacity:1;transform:translate3d(0,0,0);animation-timing-function:cubic-bezier(.6,0,.85,.3)}
+  74%{opacity:1;transform:translate3d(110vw,0,0)}
+  75%,100%{opacity:0;transform:translate3d(110vw,0,0)}
+}
+@media (prefers-reduced-motion:reduce){.anim .word{animation:none}}
+.hero .wrap{width:min(var(--wrap),100% - 40px)}
+.hero-bar{position:absolute;left:0;right:0;bottom:clamp(18px,4vh,32px)}
+.hero-bar .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.hero-bar p{max-width:46ch;font-size:.98rem;color:rgba(255,255,255,.7)}
+.reel-btn{flex:none;margin-left:auto;font:inherit;font-weight:600;font-size:.92rem;min-height:44px;padding:0 1.1em;border-radius:var(--r-sm);border:1.5px solid rgba(255,255,255,.75);background:#000;color:#fff;cursor:pointer}
+.reel-btn:hover{background:#fff;color:#000}
+.hero :focus-visible{outline-color:#fff}
+@media (prefers-reduced-motion:reduce){.reel-btn{display:none}}
+@media (max-width:600px){.hero-bar .wrap{flex-direction:column;align-items:flex-start;gap:12px}.hero-bar p{font-size:.92rem}}
+
+/* tools marquee: an endless strip of toolkit names between the hero and About */
+.marquee{position:relative;z-index:1;overflow:hidden;padding:18px 0;background:var(--ink);color:var(--white);border-block:1px solid rgba(255,255,255,.1)}
+.marquee-track{display:flex;width:max-content;animation:marq 40s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee ul{display:flex;align-items:center;list-style:none;flex:none}
+.marquee li{display:flex;align-items:center;gap:22px;padding-right:22px;font-family:var(--display);font-weight:800;font-size:clamp(1.3rem,2.4vw,2rem);letter-spacing:-.02em;white-space:nowrap}
+.marquee li::after{content:"✦";font-size:.6em;color:var(--pink-glow)}
+.marquee li:nth-child(3n+2)::after{color:var(--cyan-glow)}
+.marquee li:nth-child(3n)::after{color:var(--lime-glow)}
+@keyframes marq{to{transform:translate3d(-50%,0,0)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
+/* sections */
+section{padding:clamp(72px,11vw,130px) 0}
+.about{background:var(--white)}
+.about .wrap{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,90px);align-items:center}
+.photo{position:relative;aspect-ratio:4/5;border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(160deg,var(--sky),var(--lilac))}
+.photo img{width:100%;height:100%;object-fit:cover}
+.about h2{margin-bottom:6px}
+.about .role{font-weight:600;color:var(--ink-soft);margin-bottom:26px}
+.about p.body{max-width:62ch;margin-bottom:16px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.facts dt{font-size:.9rem;color:var(--ink-soft)}
+.facts dd{font-weight:600}
+@media (max-width:820px){.about .wrap{grid-template-columns:1fr}.photo{max-width:420px}}
+
+.projects-head{margin-bottom:clamp(36px,5vw,60px)}
+.projects-head p{color:var(--ink-soft);max-width:60ch;margin-top:12px}
+.featured{background:linear-gradient(170deg,var(--sky) 0%,#F2FAFF 45%,var(--mint) 100%)}
+.feat-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:10px}
+.feat-name{font-size:clamp(4rem,12vw,9rem);font-weight:800;letter-spacing:-.05em;line-height:.85}
+.pill{display:inline-block;border:1.5px solid var(--ink);border-radius:var(--r-sm);padding:.35em 1em;font-weight:600;font-size:.92rem;background:var(--white)}
+.feat-sub{font-family:var(--display);font-size:clamp(1.3rem,2.6vw,2rem);font-weight:500;max-width:30ch;margin-bottom:clamp(36px,5vw,56px)}
+.feat-grid{display:grid;grid-template-columns:6fr 5fr;gap:clamp(24px,4vw,48px);align-items:start}
+.story{background:var(--white);border-radius:var(--r-lg);padding:clamp(26px,3.5vw,40px);display:grid;gap:26px}
+.story h3{margin-bottom:6px}
+.story p{color:var(--ink-soft)}
+/* dark frame that hugs the video: 12px on every side, so 24px wider and taller than the video */
+.route{width:fit-content;max-width:100%;margin-inline:auto;background:var(--ink);border-radius:30px;padding:12px;position:relative;overflow:hidden}
+.route video{display:block;width:auto;max-width:100%;max-height:min(640px,75vh);aspect-ratio:540/1194;margin:0 auto;border-radius:var(--r-md);background:#000}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.chips li{background:var(--white);border:1px solid var(--line);border-radius:var(--r-sm);padding:.3em .85em;font-size:.9rem;font-weight:500}
+.feat-stack{margin-top:clamp(28px,4vw,44px)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:clamp(28px,4vw,44px)}
+.gallery button{display:block;padding:0;border:0;border-radius:var(--r-md);overflow:hidden;background:var(--white);cursor:zoom-in;box-shadow:0 2px 12px rgba(29,30,58,.08)}
+.gallery img{width:100%;aspect-ratio:9/16;object-fit:cover;transition:transform .4s}
+.gallery button:hover img{transform:scale(1.03)}
+.gallery.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.gallery.wide img{aspect-ratio:16/7;object-fit:cover;object-position:left top}
+@media (max-width:900px){.feat-grid{grid-template-columns:1fr}}
+
+.more{background:var(--peach)}
+.more-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:clamp(28px,4vw,44px)}
+.more h2{font-size:clamp(2rem,4.5vw,3.2rem)}
+/* numbered project list: each row expands to show the description, screenshots and link */
+.plist{list-style:none;border-top:1.5px solid var(--ink)}
+.prow{border-bottom:1px solid rgba(21, 27, 196, 0.18)}
+.prow-btn{all:unset;box-sizing:border-box;display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,.8fr) 52px;align-items:center;gap:20px;width:100%;padding:clamp(20px,2.8vw,30px) 0;cursor:pointer}
+.prow-btn:focus-visible{outline:3px solid var(--cyan);outline-offset:-3px;border-radius:6px}
+.prow .no{font-family:var(--display);font-weight:500;font-size:1.1rem;color:var(--ink-soft);transition:color .3s}
+.prow h3{font-size:clamp(1.6rem,4vw,3.2rem);font-weight:800;letter-spacing:-.03em;line-height:1;transition:transform .5s cubic-bezier(.2,.7,.1,1),color .3s}
+.prow .meta{display:grid;gap:2px;font-size:.92rem;color:var(--ink-soft)}
+.prow .meta span:first-child{font-weight:600;color:var(--ink)}
+.prow .go{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;transition:background .3s,color .3s,border-color .3s,transform .5s cubic-bezier(.2,.7,.1,1)}
+.prow .go svg{width:20px;height:20px}
+.prow:hover h3,.prow-btn:focus-visible h3{transform:translateX(12px);color:var(--blue)}
+.prow:hover .no{color:var(--blue)}
+.prow:hover .go{background:var(--blue);border-color:var(--blue);color:var(--white);transform:rotate(90deg)}
+.prow.open h3{color:var(--blue)}
+.prow.open .go{background:var(--ink);border-color:var(--ink);color:var(--white);transform:rotate(45deg)}
+.drawer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.1,1)}
+.prow.open .drawer{grid-template-rows:1fr}
+.drawer>div{overflow:hidden}
+.drawer-in{display:grid;gap:18px;padding:0 0 30px 84px}
+.drawer-in p{color:var(--ink-soft);max-width:62ch}
+.drawer-in .chips li{background:var(--white);border:0}
+.thumbs{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.thumbs button{flex:none;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--white);cursor:zoom-in;height:150px;box-shadow:0 2px 10px rgba(29,30,58,.08)}
+.thumbs img{height:100%;width:auto;transition:transform .4s}
+.thumbs button:hover img{transform:scale(1.05)}
+.drawer-in .btn{justify-self:start}
+.drawer-in .btn svg{width:18px;height:18px}
+@media (max-width:700px){.prow-btn{grid-template-columns:36px minmax(0,1fr) 44px;gap:14px}.prow .meta{display:none}.prow .go{width:44px;height:44px}.drawer-in{padding-left:0}.thumbs button{height:120px}}
+@media (prefers-reduced-motion:reduce){.prow h3,.prow .go,.drawer,.thumbs img{transition:none}}
+
+.toolkit{background:var(--white)}
+.toolkit h2{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:clamp(24px,4vw,40px)}
+.tk-row{display:grid;grid-template-columns:220px 1fr;gap:16px;padding:24px 0;border-top:1px solid var(--line);align-items:start}
+.tk-row h3{font-size:1.1rem}
+@media (max-width:700px){.tk-row{grid-template-columns:1fr}}
+
+.contact{background:var(--ink);color:var(--white)}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,80px)}
+.contact h2{font-size:clamp(2.2rem,5vw,3.8rem);margin-bottom:18px}
+.contact p{opacity:.82;max-width:48ch}
+.contact .links{list-style:none;margin-top:28px;display:grid;gap:8px}
+.contact .links a{text-decoration-color:rgba(255,255,255,.35);text-underline-offset:4px}
+.contact .links a:hover{color:var(--pink-glow)}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:500;font-size:.95rem}
+input,textarea{font:inherit;color:var(--white);background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.2);border-radius:14px;padding:.8em 1em}
+input:focus,textarea:focus{border-color:var(--cyan-glow);outline:none}
+textarea{min-height:140px;resize:vertical}
+.contact .btn{background:var(--pink);border-color:var(--pink);color:var(--white);justify-self:start;cursor:pointer;font:inherit;font-weight:600}
+.contact .btn:hover{background:var(--white);color:var(--ink);border-color:var(--white)}
+.form-note{font-size:.9rem;opacity:.75}
+@media (max-width:820px){.contact .wrap{grid-template-columns:1fr}}
+footer{background:var(--ink);color:rgba(255,255,255,.6);font-size:.9rem;padding:0 0 36px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);padding-top:24px}
+.load-error{padding:120px 20px;text-align:center}
+/* featured: repo links */
+.repo-links{display:flex;flex-wrap:wrap;gap:10px;margin:-14px 0 clamp(32px,4.5vw,48px)}
+.repo{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:.35em 1.1em .35em .45em;border-radius:var(--r-sm);background:var(--white);border:1.5px solid var(--ink);font-weight:600;text-decoration:none}
+.repo:hover{background:var(--ink);color:var(--white)}
+.repo .ic-wrap{width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.repo .ic-wrap img,.repo .ic-wrap .mono{width:22px;height:22px;font-size:.7rem}
+/* project cards: screenshot thumbnail and icon actions */
+/* image viewer */
+#viewer{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%;margin:auto;color:#fff}
+#viewer::backdrop{background:rgba(5,6,15,.88)}
+.v-top{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.v-top strong{font-family:var(--display);font-size:1.2rem;margin-right:auto}
+.v-top span{opacity:.75;font-size:.92rem}
+.v-stage{position:relative;display:grid;place-items:center;background:#111325;border-radius:var(--r-md);min-height:240px;max-height:78vh;overflow:hidden}
+.v-stage img{max-width:100%;max-height:78vh;object-fit:contain}
+#v-cap{margin-top:10px;font-size:.95rem;opacity:.85;min-height:1.5em}
+.v-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#000;font-size:1.6rem;line-height:1;cursor:pointer}
+.v-nav:disabled{opacity:.3;cursor:default}
+#v-prev{left:12px}#v-next{right:12px}
+#v-close{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-size:1.4rem;cursor:pointer}
+/* toolkit tiles */
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:12px;list-style:none}
+.tool{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px 14px;border-radius:var(--r-md);background:var(--paper);text-align:center;font-size:.9rem;font-weight:500;line-height:1.25}
+.tool img,.tool .mono{width:42px;height:42px}
+.mono{display:grid;place-items:center;border-radius:10px;background:var(--lilac);color:var(--ink);font-family:var(--display);font-weight:800;font-size:.95rem;letter-spacing:-.02em}
+/* contact: social icons */
+.social{list-style:none;display:flex;gap:12px;margin-top:28px}
+.social a{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .2s,box-shadow .2s}
+.social a:hover{transform:translateY(-2px);box-shadow:0 0 0 3px var(--pink-glow)}
+.social img,.social .mono{width:28px;height:28px;font-size:.7rem}
+.preview-bar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:50;background:var(--ink);color:#fff;padding:.6em 1.2em;border-radius:999px;font-size:.9rem;box-shadow:0 6px 24px rgba(29,30,58,.25)}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top" data-bind="profile.name">Angelo Ian Concepcion</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#toolkit">Resources</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="btn btn-ghost" id="nav-resume" href="Resume_Concepcion.pdf" target="_blank" rel="noopener">Resume</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero" id="hero">
+    <div class="wrap"><h1 class="tagline" id="tagline" aria-label="Ideate, Formulate, Initiate"></h1></div>
+    <div class="hero-bar"><div class="wrap">
+      <p id="hero-intro"></p>
+      <button class="reel-btn" id="reel-btn" type="button" aria-pressed="false">Pause animation</button>
+    </div></div>
+  </header>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+  <section class="about" id="about" aria-labelledby="about-name">
+    <div class="wrap">
+      <div class="photo"><img id="profile-photo" src="" alt="" width="480" height="600"></div>
+      <div>
+        <h2 id="about-name"></h2>
+        <p class="role" id="about-role"></p>
+        <div id="about-body"></div>
+        <dl class="facts" id="facts"></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured" id="projects" aria-labelledby="feat-name">
+    <div class="wrap">
+      <div class="projects-head"><h2>Projects</h2></div>
+      <div class="feat-top">
+        <h3 class="feat-name" id="feat-name"></h3>
+        <span class="pill" id="feat-tag"></span>
+      </div>
+      <p class="feat-sub" id="feat-sub"></p>
+      <div class="repo-links" id="feat-links"></div>
+      <div class="feat-grid">
+        <div class="story" id="feat-story"></div>
+        <div>
+          <figure class="route">
+            <video src="images/projects/nexappvid-1.mp4" poster="images/projects/nexappvid-1-poster.webp" width="540" height="1194" autoplay muted loop playsinline controls preload="metadata" aria-label="Screen recording of the NEX app's live map following the Alfonso, Cavite to PITX route"></video>
+          </figure>
+        </div>
+      </div>
+      <div class="feat-stack"><ul class="chips" id="feat-stack" aria-label="Built with"></ul></div>
+      <div class="gallery" id="feat-gallery" hidden></div>
+    </div>
+  </section>
+
+  <section class="more" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="more-head"><h2 id="more-h">More projects</h2></div>
+      <ol class="plist" id="project-list"></ol>
+    </div>
+  </section>
+
+  <section class="toolkit" id="toolkit" aria-labelledby="tk-h">
+    <div class="wrap">
+      <h2 id="tk-h">Resources</h2>
+      <div id="toolkit-rows"></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div>
+        <h2 id="contact-h"></h2>
+        <p id="contact-text"></p>
+        <ul class="social" id="contact-links" aria-label="Find me online"></ul>
+      </div>
+      <form id="contact-form" novalidate>
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Message<textarea name="message" required></textarea></label>
+        <button class="btn" type="submit">Send message</button>
+        <p class="form-note" id="form-note" aria-live="polite">This opens your email app with the message filled in.</p>
+      </form>
+    </div>
+  </section>
+</main>
+<dialog id="viewer" aria-labelledby="v-title">
+  <div class="v-top"><strong id="v-title"></strong><span id="v-count"></span><button id="v-close" type="button" aria-label="Close images">×</button></div>
+  <div class="v-stage">
+    <img id="v-img" alt="">
+    <button class="v-nav" id="v-prev" type="button" aria-label="Previous image">‹</button>
+    <button class="v-nav" id="v-next" type="button" aria-label="Next image">›</button>
+  </div>
+  <p id="v-cap"></p>
+</dialog>
+<footer><div class="wrap"><span id="foot-name"></span><a href="#top">Back to top</a></div></footer>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const preview = new URLSearchParams(location.search).has('preview');
+  let pending = {};
+
+  // In preview mode the editor's unsaved draft (and its not-yet-uploaded images) are shown instead of content.json.
+  function src(path){ return pending[path] || path; }
+
+  async function load(){
+    if (preview) {
+      try {
+        const d = JSON.parse(localStorage.getItem('portfolioDraft') || 'null');
+        if (d) { pending = d.pending || {}; return d.content; }
+      } catch(e) {}
+    }
+    const r = await fetch('content.json', {cache:'no-cache'});
+    if (!r.ok) throw new Error('content.json ' + r.status);
+    return r.json();
+  }
+
+  function chips(list){ return (list||[]).filter(Boolean).map(t => `<li>${esc(t)}</li>`).join(''); }
+
+  // Icons: "devicon:name" loads that logo from the Devicon set (tries the colour version, then the plain one).
+  // Anything else is treated as an image path or URL. If an icon can't load, its initials are shown instead.
+  const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/';
+  function initials(name){ return esc(String(name||'?').replace(/[^A-Za-z0-9#+ ]/g,'').split(/\s+/).map(w => w[0]).join('').slice(0,3).toUpperCase() || '?'); }
+  function icon(spec, name){
+    if (!spec) return `<span class="mono" aria-hidden="true">${initials(name)}</span>`;
+    if (spec.startsWith('devicon:')) {
+      const n = spec.slice(8).replace(/[^a-z0-9-]/gi,'');
+      return `<img class="ic" src="${DEVICON}${n}/${n}-original.svg" data-alt="${DEVICON}${n}/${n}-plain.svg" data-name="${esc(name)}" alt="" width="42" height="42">`;
+    }
+    return `<img class="ic" src="${esc(src(spec))}" data-name="${esc(name)}" alt="" width="42" height="42">`;
+  }
+  function wireIcons(root){
+    root.querySelectorAll('img.ic').forEach(img => img.addEventListener('error', () => {
+      if (img.dataset.alt) { const a = img.dataset.alt; delete img.dataset.alt; img.src = a; return; }
+      const span = document.createElement('span'); span.className = 'mono'; span.setAttribute('aria-hidden','true');
+      span.textContent = img.dataset.name ? img.dataset.name.replace(/[^A-Za-z0-9#+ ]/g,'').split(/\s+/).map(w => w[0]).join('').slice(0,3).toUpperCase() : '?';
+      img.replaceWith(span);
+    }));
+  }
+  const PLUS_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  const LINK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3h7v7m-1-6-9 9"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg>';
+
+  // Image viewer shared by every project
+  const galleries = [];
+  let gi = 0, gIndex = 0;
+  function showImage(){
+    const g = galleries[gi], im = g.images[gIndex];
+    $('v-title').textContent = g.title;
+    $('v-count').textContent = `${gIndex+1} of ${g.images.length}`;
+    $('v-img').src = src(im.src); $('v-img').alt = im.alt || `${g.title} screenshot ${gIndex+1}`;
+    $('v-cap').textContent = im.alt || '';
+    $('v-prev').disabled = gIndex === 0; $('v-next').disabled = gIndex === g.images.length - 1;
+  }
+  function openViewer(i, start){ gi = i; gIndex = start || 0; showImage(); $('viewer').showModal(); }
+  function wireViewer(){
+    const d = $('viewer');
+    $('v-close').onclick = () => d.close();
+    $('v-prev').onclick = () => { if (gIndex > 0) { gIndex--; showImage(); } };
+    $('v-next').onclick = () => { if (gIndex < galleries[gi].images.length-1) { gIndex++; showImage(); } };
+    d.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') $('v-prev').click(); if (e.key === 'ArrowRight') $('v-next').click(); });
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-gallery]');
+      if (b) { openViewer(+b.dataset.gallery, +b.dataset.start || 0); return; }
+      // project rows open and close their drawer
+      const row = e.target.closest('.prow-btn');
+      if (row) { const li = row.parentElement, open = !li.classList.contains('open'); li.classList.toggle('open', open); row.setAttribute('aria-expanded', String(open)); }
+    });
+  }
+
+  function render(c){
+    document.title = c.site?.title || document.title;
+    const md = document.querySelector('meta[name=description]'); if (md && c.site?.description) md.content = c.site.description;
+
+    // hero
+    const words = (c.hero?.words || []).slice(0,3);
+    $('tagline').setAttribute('aria-label', words.join(', '));
+    $('tagline').innerHTML = words.map((w,i) => `<span class="word w${i+1}" aria-hidden="true">${esc(w)}${i<words.length-1?',':''}</span>`).join('');
+    $('hero-intro').textContent = c.hero?.intro || ''; $('hero-intro').hidden = !c.hero?.intro;
+    const resume = c.hero?.resume;
+    ['nav-resume'].forEach(id => { if (resume) $(id).href = src(resume); else $(id).hidden = true; });
+
+    // tools marquee: every toolkit item once, duplicated so the loop is seamless
+    const toolNames = [...new Set((c.toolkit||[]).flatMap(t => (t.items||[]).map(it => typeof it === 'string' ? it : it.name)).filter(Boolean))];
+    const toolList = `<ul>${toolNames.map(n => `<li>${esc(n)}</li>`).join('')}</ul>`;
+    $('marquee').innerHTML = toolList + toolList;
+
+    // about
+    const p = c.profile || {};
+    document.querySelectorAll('[data-bind="profile.name"]').forEach(e => e.textContent = p.name || '');
+    $('about-name').textContent = p.name || '';
+    $('about-role').textContent = p.role || '';
+    $('profile-photo').src = src(p.photo || '');
+    $('profile-photo').alt = 'Photo of ' + (p.name || '');
+    $('about-body').innerHTML = (p.about||[]).map(t => `<p class="body">${esc(t)}</p>`).join('');
+    $('facts').innerHTML = (p.facts||[]).map(f => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join('');
+
+    // featured
+    const f = c.featured || {};
+    $('feat-name').textContent = f.name || '';
+    $('feat-tag').textContent = f.tag || ''; $('feat-tag').hidden = !f.tag;
+    $('feat-sub').textContent = f.subtitle || '';
+    $('feat-story').innerHTML = [['What it is', f.summary], ['The problem', f.problem], ['What we built', f.solution]]
+      .filter(x => x[1]).map(([h,t]) => `<div><h3>${h}</h3><p>${esc(t)}</p></div>`).join('');
+    const fl = (f.links||[]).filter(l => l.url);
+    $('feat-links').hidden = !fl.length;
+    $('feat-links').innerHTML = fl.map(l => `<a class="repo" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="${esc(l.label)} on GitHub"><span class="ic-wrap">${icon('assets/icons/github.svg', 'GitHub')}</span>${esc(l.label)}</a>`).join('');
+    $('feat-stack').innerHTML = chips(f.stack);
+    galleries.length = 0;
+    const imgs = (f.images||[]).filter(i => i && i.src);
+    const g = $('feat-gallery');
+    g.hidden = !imgs.length;
+    g.classList.toggle('wide', f.imageShape === 'wide');
+    const fgid = galleries.length;
+    if (imgs.length) galleries.push({title: f.name || 'Featured project', images: imgs});
+    g.innerHTML = imgs.map((i, k) => `<button type="button" data-gallery="${fgid}" data-start="${k}" aria-label="Open screenshot ${k+1}${i.alt ? ': ' + esc(i.alt) : ''}"><img src="${esc(src(i.src))}" alt="" loading="lazy" decoding="async"></button>`).join('');
+
+    // other projects
+    const projects = c.projects || [];
+    $('project-list').innerHTML = projects.map((pr, i) => {
+      const imgs = (pr.images || (pr.image ? [{src:pr.image, alt:''}] : [])).filter(x => x && x.src);
+      let gid = -1;
+      if (imgs.length) { gid = galleries.length; galleries.push({title: pr.name, images: imgs}); }
+      const id = 'proj-' + i;
+      return `
+      <li class="prow">
+        <button class="prow-btn" type="button" aria-expanded="false" aria-controls="${id}">
+          <span class="no">${String(i+1).padStart(2,'0')}</span>
+          <h3>${esc(pr.name)}</h3>
+          <span class="meta"><span>${esc(pr.type || '')}</span><span>${esc((pr.stack||[]).join(' · '))}</span></span>
+          <span class="go">${PLUS_ICON}</span>
+        </button>
+        <div class="drawer" id="${id}"><div><div class="drawer-in">
+          <p>${esc(pr.description)}</p>
+          <ul class="chips">${chips(pr.stack)}</ul>
+          ${imgs.length ? `<div class="thumbs">${imgs.map((im, k) => `<button type="button" data-gallery="${gid}" data-start="${k}" aria-label="Open ${esc(pr.name)} screenshot ${k+1}${im.alt ? ': ' + esc(im.alt) : ''}"><img src="${esc(src(im.src))}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>` : ''}
+          ${pr.link ? `<a class="btn btn-ghost" href="${esc(pr.link)}" target="_blank" rel="noopener" aria-label="${esc(pr.linkLabel || `${pr.name} on GitHub`)}">${esc(pr.linkTitle || 'View on GitHub')} ${LINK_ICON}</a>` : ''}
+        </div></div></div>
+      </li>`; }).join('');
+
+    // toolkit
+    $('toolkit-rows').innerHTML = (c.toolkit||[]).map(t => `<div class="tk-row"><h3>${esc(t.group)}</h3><ul class="tools">${
+      (t.items||[]).map(it => typeof it === 'string' ? {name: it} : it).filter(it => it.name).map(it => `<li class="tool">${icon(it.icon, it.name)}<span>${esc(it.name)}</span></li>`).join('')
+    }</ul></div>`).join('');
+
+    // contact
+    const ct = c.contact || {};
+    $('contact-h').textContent = ct.heading || 'Contact';
+    $('contact-text').textContent = ct.text || '';
+    $('contact-links').innerHTML = (ct.links||[]).filter(l => l.url).map(l => {
+      const ic = l.icon || ('devicon:' + String(l.label||'').toLowerCase().replace(/[^a-z]/g,''));
+      return `<li><a href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="${esc(l.label)}" title="${esc(l.label)}">${icon(ic, l.label)}</a></li>`; }).join('');
+    wireIcons(document);
+    $('foot-name').textContent = '© ' + new Date().getFullYear() + ' ' + (p.name || '');
+    window.__email = ct.email;
+  }
+
+  function startMotion(){
+    const hero = $('hero'), tag = $('tagline'), btn = $('reel-btn');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    tag.classList.add('anim');
+    // The loop stops while the hero is off screen or the tab is hidden, and whenever the visitor presses Pause.
+    let visible = true, userPaused = false;
+    const sync = () => tag.classList.toggle('paused', userPaused || !visible || document.hidden);
+    new IntersectionObserver(e => { visible = e[0].isIntersecting; sync(); }).observe(hero);
+    document.addEventListener('visibilitychange', sync);
+    btn.addEventListener('click', () => {
+      userPaused = !userPaused;
+      btn.textContent = userPaused ? 'Play animation' : 'Pause animation';
+      btn.setAttribute('aria-pressed', String(userPaused));
+      sync();
+    });
+  }
+
+  function wireForm(){
+    $('contact-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target, note = $('form-note');
+      const name = f.name.value.trim(), email = f.email.value.trim(), msg = f.message.value.trim();
+      if (!name || !msg || !/^\S+@\S+\.\S+$/.test(email)) { note.textContent = 'Add your name, a valid email and a message, then send again.'; return; }
+      const body = encodeURIComponent(msg + '\n\n' + name + '\n' + email);
+      location.href = `mailto:${window.__email}?subject=${encodeURIComponent('Portfolio message from ' + name)}&body=${body}`;
+      note.textContent = 'Your email app should open with the message ready to send.';
+    });
+    const nav = document.querySelector('.nav');
+    addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), {passive:true});
+  }
+
+  load().then(c => {
+    render(c); startMotion(); wireForm(); wireViewer();
+    if (preview) { const b = document.createElement('div'); b.className = 'preview-bar'; b.textContent = 'Preview of unpublished changes'; document.body.append(b); }
+  }).catch(err => {
+    document.querySelector('main').innerHTML = '<p class="load-error">The page content could not load. Refresh to try again.</p>';
+    console.error(err);
+  });
+})();
+</script>
+</body>
+</html>
