@@ -136,14 +136,6 @@
     ],
     "links": [
       {
-        "label": "NEX Commuter",
-        "url": "https://github.com/lacabral04/NEX"
-      },
-      {
-        "label": "NEX Operator",
-        "url": "https://github.com/gelo0739/nex-operator"
-      },
-      {
         "label": "Operator dashboard (live)",
         "url": "https://nex-operator.vercel.app"
       }
