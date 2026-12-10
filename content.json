@@ -1,20 +1,51 @@
 {
   "site": {
-    "title": "Angelo Ian Concepcion | BSIT Portfolio",
-    "description": "Portfolio of Angelo Ian Concepcion, a BS Information Technology student at STI College Tagaytay, open for OJT starting January 2027."
+    "title": "Angelo Ian Concepcion | Web & Mobile Developer",
+    "description": "Portfolio of Angelo Ian Concepcion, a web and mobile developer and BSIT student at STI College Tagaytay, open for OJT starting January 2027."
   },
   "hero": {
+    "role": "Web & mobile developer",
     "words": [
       "Ideate",
       "Formulate",
       "Initiate"
     ],
-    "intro": "",
-    "resume": "assets/Resume_Concepcion_OJT.pdf"
+    "intro": "I build practical web and mobile apps, from real-time bus tracking in React Native and Firebase to a CRM dashboard in React.",
+    "status": "Open for OJT · January 2027",
+    "resume": "assets/Resume_Concepcion_OJT.pdf",
+    "marquee": [
+      "React Native",
+      "React",
+      "JavaScript",
+      "Firebase",
+      "Figma"
+    ],
+    "showcase": [
+      {
+        "src": "images/projects/policypulse-1.webp",
+        "alt": "PolicyPulse, a CRM web app for insurance agents: sign-in page"
+      },
+      {
+        "src": "images/projects/nex-operator-1.webp",
+        "alt": "NEX Operator web dashboard: fleet overview with live map"
+      },
+      {
+        "src": "images/projects/monte-royale-1.webp",
+        "alt": "Monte Royale Residences property website: hero banner"
+      },
+      {
+        "src": "images/projects/twoplayer-3.webp",
+        "alt": "Two Player Card Game: split-screen gameplay"
+      },
+      {
+        "src": "images/projects/shape-2.webp",
+        "alt": "Shape Avoider: dodging bouncing shapes"
+      }
+    ]
   },
   "profile": {
     "name": "Angelo Ian Concepcion",
-    "role": "BS Information Technology, STI College Tagaytay",
+    "role": "Web & mobile developer · BSIT, STI College Tagaytay",
     "photo": "images/profile.webp",
     "about": [
       "I'm a fourth-year IT student on the Application Development track. I like turning a messy everyday problem into a system people can actually use, whether that's a queue at a cashier, a stock room, or a bus you're not sure is coming."
@@ -34,7 +65,7 @@
       },
       {
         "label": "Interested in",
-        "value": "Software development, databases, IT support"
+        "value": "Web and mobile app development, databases"
       }
     ]
   },
@@ -111,6 +142,10 @@
       {
         "label": "NEX Operator",
         "url": "https://github.com/gelo0739/nex-operator"
+      },
+      {
+        "label": "Operator dashboard (live)",
+        "url": "https://nex-operator.vercel.app"
       }
     ],
     "videos": [
@@ -126,6 +161,100 @@
     "imageShape": "wide"
   },
   "projects": [
+    {
+      "name": "PolicyPulse",
+      "type": "Insurance CRM web app",
+      "description": "A CRM for insurance agents: track clients and policies, send SMS and email, run automated renewal and birthday drips, and post to social channels from one dashboard.",
+      "stack": [
+        "React",
+        "Tailwind CSS",
+        "Firebase",
+        "Chart.js"
+      ],
+      "images": [
+        {
+          "src": "images/projects/policypulse-1.webp",
+          "alt": "Sign-in page with email, password and Google sign-in options"
+        },
+        {
+          "src": "images/projects/policypulse-2.webp",
+          "alt": "Dashboard with follow-up, payment reminder and lapsed policy cards above sales pipeline goals"
+        },
+        {
+          "src": "images/projects/policypulse-3.webp",
+          "alt": "Clients and prospects table with status, active policies, contact info and lead source"
+        },
+        {
+          "src": "images/projects/policypulse-4.webp",
+          "alt": "Communications screen for sending SMS or email with a live message preview"
+        },
+        {
+          "src": "images/projects/policypulse-5.webp",
+          "alt": "Automated drip workflows for birthdays, renewals and new leads with enrolment and open-rate stats"
+        },
+        {
+          "src": "images/projects/policypulse-6.webp",
+          "alt": "Social multi-poster for broadcasting posts to LinkedIn and Facebook with a channel preview"
+        }
+      ],
+      "link": ""
+    },
+    {
+      "name": "Monte Royale Residences",
+      "type": "Real estate website",
+      "description": "A property landing page built while applying for an OJT, showcasing home models, community amenities, and an inquiry form for site visits.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Google Apps Script"
+      ],
+      "images": [
+        {
+          "src": "images/projects/monte-royale-1.webp",
+          "alt": "Monte Royale Residences landing page with a home exterior, project introduction, and site-viewing button"
+        },
+        {
+          "src": "images/projects/monte-royale-2.webp",
+          "alt": "Gabby and Felicity model-house cards with features and starting prices"
+        },
+        {
+          "src": "images/projects/monte-royale-3.webp",
+          "alt": "Community amenities including gated security, clubhouse, parks, and modern infrastructure"
+        }
+      ],
+      "link": "https://script.google.com/macros/s/AKfycbxVFK75LW3XaF7RheVP4axpVT5zJdL7SI3qJpa7avu1VVoym1YQbN8U9qnTWq9M5Ml_1w/exec",
+      "linkLabel": "Visit Monte Royale Residences website",
+      "linkTitle": "Visit live website"
+    },
+    {
+      "name": "Card Matching Game",
+      "type": "Mobile game",
+      "description": "A memory game for phones: flip cards to find every pair, then see your time, moves and error rate.",
+      "stack": [
+        "Unity",
+        "C#"
+      ],
+      "images": [
+        {
+          "src": "images/projects/cardmatch-1.webp",
+          "alt": "Main menu with New Game, Resume, Options and Ranking buttons"
+        },
+        {
+          "src": "images/projects/cardmatch-2.webp",
+          "alt": "Game complete screen showing matched cards, moves and error rate"
+        },
+        {
+          "src": "images/projects/cardmatch-3.webp",
+          "alt": "Game board with all twenty cards face down"
+        },
+        {
+          "src": "images/projects/cardmatch-4.webp",
+          "alt": "Game in progress with two matched pairs and a mistakes counter"
+        }
+      ],
+      "link": ""
+    },
     {
       "name": "CashierAppie",
       "type": "Queueing system",
@@ -152,10 +281,33 @@
           "alt": "All three queue windows open side by side"
         }
       ],
+      "link": "https://github.com/gelo0739/QueueingSystem"
+    },
+    {
+      "name": "Inventory Stock Manager",
+      "type": "Desktop app",
+      "description": "Adds, updates, searches and removes product stock records, with checks on every field before anything is saved.",
+      "stack": [
+        "C#"
+      ],
+      "images": [
+        {
+          "src": "images/projects/inventory-form1.webp",
+          "alt": "Add Product form showing a \"Cannot contain letters\" error for the quantity field"
+        },
+        {
+          "src": "images/projects/inventory-form2.webp",
+          "alt": "Add Product form with category, dates and description above the product table"
+        },
+        {
+          "src": "images/projects/inventory-form3.webp",
+          "alt": "\"Not a price!\" error shown for an invalid selling price"
+        }
+      ],
       "link": ""
     },
     {
-      "name": "Student Registration Form",
+      "name": "Student Registration System",
       "type": "Desktop app",
       "description": "Collects student details, catches bad input with exception handling, and saves each record to a text file.",
       "stack": [
@@ -178,34 +330,6 @@
         {
           "src": "images/projects/registration-4.webp",
           "alt": "Error message shown when the student number is invalid"
-        }
-      ],
-      "link": ""
-    },
-    {
-      "name": "Card Matching Game",
-      "type": "Mobile game",
-      "description": "A memory game for phones: flip cards to find every pair, then see your time, moves and error rate.",
-      "stack": [
-        "Unity",
-        "C#"
-      ],
-      "images": [
-        {
-          "src": "images/projects/cardmatch-1.webp",
-          "alt": "Main menu with New Game, Resume, Options and Ranking buttons"
-        },
-        {
-          "src": "images/projects/cardmatch-2.webp",
-          "alt": "Game complete screen showing matched cards, moves and error rate"
-        },
-        {
-          "src": "images/projects/cardmatch-3.webp",
-          "alt": "Game board with all twenty cards face down"
-        },
-        {
-          "src": "images/projects/cardmatch-4.webp",
-          "alt": "Game in progress with two matched pairs and a mistakes counter"
         }
       ],
       "link": ""
@@ -249,95 +373,6 @@
         {
           "src": "images/projects/shape-1.webp",
           "alt": "Game over screen with the final score"
-        }
-      ],
-      "link": ""
-    },
-    {
-      "name": "Inventory Form",
-      "type": "Desktop app",
-      "description": "Adds, updates, searches and removes product stock records, with checks on every field before anything is saved.",
-      "stack": [
-        "C#"
-      ],
-      "images": [
-        {
-          "src": "images/projects/inventory-form1.webp",
-          "alt": "Add Product form showing a \"Cannot contain letters\" error for the quantity field"
-        },
-        {
-          "src": "images/projects/inventory-form2.webp",
-          "alt": "Add Product form with category, dates and description above the product table"
-        },
-        {
-          "src": "images/projects/inventory-form3.webp",
-          "alt": "\"Not a price!\" error shown for an invalid selling price"
-        }
-      ],
-      "link": ""
-    },
-    {
-      "name": "Monte Royale Residences",
-      "type": "Real estate website",
-      "description": "A property landing page built while applying for an OJT, showcasing home models, community amenities, and an inquiry form for site visits.",
-      "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Google Apps Script"
-      ],
-      "images": [
-        {
-          "src": "images/projects/monte-royale-1.webp",
-          "alt": "Monte Royale Residences landing page with a home exterior, project introduction, and site-viewing button"
-        },
-        {
-          "src": "images/projects/monte-royale-2.webp",
-          "alt": "Gabby and Felicity model-house cards with features and starting prices"
-        },
-        {
-          "src": "images/projects/monte-royale-3.webp",
-          "alt": "Community amenities including gated security, clubhouse, parks, and modern infrastructure"
-        }
-      ],
-      "link": "https://script.google.com/macros/s/AKfycbxVFK75LW3XaF7RheVP4axpVT5zJdL7SI3qJpa7avu1VVoym1YQbN8U9qnTWq9M5Ml_1w/exec",
-      "linkLabel": "Visit Monte Royale Residences website",
-      "linkTitle": "Visit live website"
-    },
-    {
-      "name": "PolicyPulse",
-      "type": "Insurance CRM web app",
-      "description": "A CRM for insurance agents: track clients and policies, send SMS and email, run automated renewal and birthday drips, and post to social channels from one dashboard.",
-      "stack": [
-        "React",
-        "Tailwind CSS",
-        "Firebase",
-        "Chart.js"
-      ],
-      "images": [
-        {
-          "src": "images/projects/policypulse-1.webp",
-          "alt": "Sign-in page with email, password and Google sign-in options"
-        },
-        {
-          "src": "images/projects/policypulse-2.webp",
-          "alt": "Dashboard with follow-up, payment reminder and lapsed policy cards above sales pipeline goals"
-        },
-        {
-          "src": "images/projects/policypulse-3.webp",
-          "alt": "Clients and prospects table with status, active policies, contact info and lead source"
-        },
-        {
-          "src": "images/projects/policypulse-4.webp",
-          "alt": "Communications screen for sending SMS or email with a live message preview"
-        },
-        {
-          "src": "images/projects/policypulse-5.webp",
-          "alt": "Automated drip workflows for birthdays, renewals and new leads with enrolment and open-rate stats"
-        },
-        {
-          "src": "images/projects/policypulse-6.webp",
-          "alt": "Social multi-poster for broadcasting posts to LinkedIn and Facebook with a channel preview"
         }
       ],
       "link": ""
@@ -459,7 +494,7 @@
   ],
   "contact": {
     "heading": "Let's build something together.",
-    "text": "I'm looking for a 486-hour OJT starting January 2027 in software development, databases or IT support. Send me a message and I'll reply within a day.",
+    "text": "I'm looking for a 486-hour OJT starting January 2027 in web or mobile development. Send me a message and I'll reply within a day.",
     "email": "concepcionangeloian@gmail.com",
     "formEndpoint": "https://script.google.com/macros/s/AKfycbxMYXGvNMoivh4xyAol7xe-RFIQ3bULsPwpTDZClLQwZwQQ5m_7VKT5TR5yuf0G2QY7/exec",
     "links": [

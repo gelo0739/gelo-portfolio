@@ -205,6 +205,8 @@ function buildForm(){
     el('p', {class:'hint'}, 'The three words at the top. They pop up one by one, then swipe off to the right together and repeat.'),
     el('div', {class:'row2'}, text(w, 0, 'Word 1'), text(w, 1, 'Word 2')),
     text(w, 2, 'Word 3'),
+    el('div', {class:'row2'}, text(c.hero, 'role', 'Role line', {help:'Shown under the words, e.g. Web & mobile developer'}), text(c.hero, 'status', 'Status badge', {help:'e.g. Open for OJT · January 2027'})),
+    text(c.hero, 'intro', 'Intro', {multi:true}),
     pdf(c.hero, 'resume', 'Resume PDF')
   ));
 
